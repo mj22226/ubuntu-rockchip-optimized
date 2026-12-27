@@ -10,7 +10,7 @@ rm -rf $linux_dir && mkdir $linux_dir
 cd $linux_dir
 
 
-git clone --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git -b linux-7.4.y
+git clone --depth 1 https://github.com/mj22226/linux.git -b linux-7.4.y
 
 cd linux
 
@@ -40,7 +40,7 @@ make olddefconfig
 sed -i 's/CONFIG_LOCALVERSION="-ARCH"/CONFIG_LOCALVERSION=""/' .config
 cp .config /2-config.txt
 
-export KCFLAGS=" -O2 -mcpu=cortex-a76.cortex-a55+crypto+dotprod+nosve -fno-plt "
+export KCFLAGS=" -O2 -mcpu=cortex-a55+crypto+dotprod+nosve -fno-plt "
 fakeroot make -j$(nproc) LOCALVERSION="-rockchip"  deb-pkg
 cd ..
 cp *.deb /

@@ -27,8 +27,8 @@ fi
 
 		git clone --depth 1 https://github.com/rockchip-linux/rkbin
 		
-		DDR=`ls rkbin/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v*.bin`
-		BL31=`ls rkbin/bin/rk35/rk3588_bl31*.elf`
+		DDR=`ls rkbin/bin/rk35/rk3568_ddr_1560MHz_v*.bin`
+		BL31=`ls rkbin/bin/rk35/rk3568_bl31_v*.elf`
 	export BL31=`pwd`/$BL31
 	export ROCKCHIP_TPL=`pwd`/$DDR
 echo ""
@@ -48,7 +48,7 @@ echo ""
 			exit 1
 		fi
 
-	echo 'CONFIG_SYS_SOC="rk3588"' >> configs/$1
+	echo 'CONFIG_SYS_SOC="rk3568"' >> configs/$1
 sed -i 's/#ifndef CONFIG_XPL_BUILD/#ifndef CONFIG_XPL_BUILD\n\n #define BOOT_TARGETS    "nvme scsi mmc"\n\n/' include/configs/rockchip-common.h
 
                 make clean $1
@@ -65,6 +65,7 @@ sed -i 's/#ifndef CONFIG_XPL_BUILD/#ifndef CONFIG_XPL_BUILD\n\n #define BOOT_TAR
                 
 		make -j8
 		cp u-boot-rockchip.bin ../..
+		cp u-boot-rockchip-spi.bin ../..
 	echo "dd if=u-boot-rockchip.bin of=/dev/sdX seek=1 bs=32k conv=fsync"
 	cd ../..
 echo "DISK usage"
